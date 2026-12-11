@@ -37,3 +37,6 @@ FED Dictate follows MuseAiBot GitHub Workflow 1, 29 steps.
 Favicon files are included at `favicon.ico`, `assets/favicon.ico`,
 `assets/favicon-32x32.png`, `assets/favicon-16x16.png`, and
 `assets/apple-touch-icon.png`, and `index.html` links all of them.
+
+Initial tree pushed to `main` with README images, favicon, desktop icons,
+eye-catching HTML, and all Workflow 1 files already in place at creation.
