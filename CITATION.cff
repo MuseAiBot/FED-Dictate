@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use FED Dictate, please cite it as below."
+title: "FED Dictate"
+version: "0.1.0"
+date-released: "2026-12-11"
+authors:
+  - name: "Git-FED"
+repository-code: "https://github.com/MuseAiBot/FED-Dictate"
+url: "https://museaibot.github.io/FED-Dictate/"
+license: "MIT"
+abstract: "A local, offline Windows speech-to-text desktop app using Whisper. No account, no cloud, no subscription, and no rate limit."
+keywords:
+  - speech-to-text
+  - dictation
+  - whisper
+  - windows
+  - offline
+  - desktop

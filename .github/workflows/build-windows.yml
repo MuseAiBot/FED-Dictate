@@ -1,0 +1,90 @@
+name: Build Windows desktop app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build FED-Dictate.exe
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify desktop icons present
+        shell: pwsh
+        run: |
+          $required = @(
+            "assets/icon.png",
+            "assets/icon.ico",
+            "assets/icon.icns",
+            "assets/tray-idle.png",
+            "assets/tray-recording.png",
+            "assets/tray-processing.png",
+            "assets/hero.png",
+            "assets/social-preview.png",
+            "favicon.ico",
+            "assets/favicon.ico",
+            "assets/favicon-32x32.png",
+            "assets/favicon-16x16.png",
+            "assets/apple-touch-icon.png"
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path $file)) {
+              throw "Missing required icon or image: $file"
+            }
+            if ((Get-Item $file).Length -eq 0) {
+              throw "Required icon or image is empty: $file"
+            }
+          }
+          Write-Host "All desktop icons and images are present."
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Verify icon dimensions
+        run: |
+          python -c "from PIL import Image; assert Image.open('assets/icon.png').size == (1024, 1024); assert Image.open('assets/hero.png').size == (1280, 640); print('Icon dimensions verified')"
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build desktop executable
+        run: pyinstaller --noconfirm fed-dictate.spec
+
+      - name: Verify executable exists
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/FED-Dictate.exe")) {
+            throw "Build finished without dist/FED-Dictate.exe"
+          }
+          Get-Item "dist/FED-Dictate.exe" | Format-List Name, Length, LastWriteTime
+
+      - name: Upload desktop executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: FED-Dictate-Windows
+          path: dist/FED-Dictate.exe
+          if-no-files-found: error
+
+      - name: Attach executable to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/FED-Dictate.exe

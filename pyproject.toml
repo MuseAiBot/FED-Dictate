@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fed-dictate"
+version = "0.1.0"
+description = "Local, offline speech-to-text desktop app for Windows. No account, no cloud, no rate limit."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Git-FED" }]
+keywords = ["speech-to-text", "dictation", "whisper", "windows", "offline", "desktop"]
+
+[project.scripts]
+fed-dictate = "fed_dictate.app:main"
+
+[tool.setuptools]
+packages = ["fed_dictate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

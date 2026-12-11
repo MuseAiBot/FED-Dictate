@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: FED Dictate discussions
+    url: https://github.com/MuseAiBot/FED-Dictate/discussions
+    about: Ask questions and share dictation setups.
