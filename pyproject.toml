@@ -20,3 +20,4 @@ packages = ["fed_dictate"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
